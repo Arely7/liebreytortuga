@@ -1,4 +1,4 @@
-from PyQt6.QtWidgets import QWidgets, QPushButton, QLabel
+from PyQt6.QtWidgets import QWidget, QPushButton, QLabel
 from PyQt6.QtGui import QPixmap
 from sub_process import SubProceso
 
@@ -9,28 +9,34 @@ class Window(QWidget):
         self.setGeometry(100, 100, 800, 400)
 
         self.imgLiebre = QLabel(self)
-        self.imgLiebre.setPixmap(QPixmap("./img/liebre.jpg"))
+        self.imgLiebre.setPixmap(QPixmap("./img/liebre.png"))
         self.imgLiebre.setScaledContents(True)
         self.imgLiebre.resize(100, 100)
         self.imgLiebre.move(10,50)
 
         self.imgTortuga = QLabel(self)
-        self.imgTortuga.setPixmap(QPixmap("./img/tortuga.jpg"))
+        self.imgTortuga.setPixmap(QPixmap("./img/tortuga.png"))
         self.imgTortuga.setScaledContents(True)
         self.imgTortuga.resize(100, 100)
         self.imgTortuga.move(10,150)
+
+        self.imgMeta = QLabel(self)
+        self.imgMeta.setPixmap(QPixmap("./img/meta.png"))
+        self.imgMeta.setScaledContents(True)
+        self.imgMeta .resize(100, 100)
+        self.imgMeta.move(10,300)
 
         self.btnIniciar = QPushButton("Iniciar", self)
         self.btnIniciar.move(350, 300)
         self.btnIniciar.clicked.connect(self.iniciar)
 
-        self.pLiebre = SubProceso(self.imgLiebre, 500)
-        self.pTortuga = SubProceso(self.imgTortuga, 5000)
+        self.pLiebre = SubProceso(self.imgLiebre, 25, "Liebre")
+        self.pTortuga = SubProceso(self.imgTortuga, 50, "Tortuga")
 
         self.pLiebre.actualizar.connect(self.moverLiebre)
         self.pTortuga.actualizar.connect(self.moverTortuga)
 
-    def Iniciar(self):
+    def iniciar(self):
         if self.btnIniciar.text() == "Iniciar":
             self.btnIniciar.setStyleSheet("background-color: green")
             self.btnIniciar.setText("Detener")
